@@ -26,6 +26,132 @@
 .project-section-card{margin-top:15px;padding:20px}.project-section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:15px}.project-section-heading h3{font-size:20px;margin:4px 0 0}.project-kicker{font-size:10px;letter-spacing:1.5px;color:#b1843b;font-weight:800}.project-pill{font-size:11px;font-weight:700;color:#315d50;background:#edf7f0;border:1px solid #cce5d3;border-radius:30px;padding:6px 10px}.project-overview-grid,.project-location-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}.project-overview-grid p,.project-location-grid p{font-size:13px;line-height:1.8;color:#536774;margin:0 0 10px}.project-feature-image{margin:0;border-radius:11px;overflow:hidden;background:#edf1f3}.project-feature-image img{width:100%;height:260px;object-fit:cover;display:block}.project-feature-image figcaption{font-size:11px;padding:8px 10px;color:#60727e;background:#f7f9fa}.project-distance-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.project-distance-list div{padding:10px;border:1px solid #e1e8ed;border-radius:8px;background:#f8fafb}.project-distance-list b{display:block;color:#b1843b;font-size:16px}.project-distance-list span{font-size:11px;color:#526875}.project-view-grid,.project-amenity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.project-view-grid figure,.project-amenity-grid figure,.project-tower-grid figure{margin:0;border:1px solid #e1e8ed;border-radius:10px;overflow:hidden;background:#fff}.project-view-grid img,.project-amenity-grid img{width:100%;height:150px;object-fit:cover;display:block}.project-view-grid figcaption,.project-amenity-grid figcaption,.project-tower-grid figcaption{padding:10px}.project-view-grid figcaption b,.project-amenity-grid figcaption b,.project-tower-grid figcaption b{display:block;color:#173c51;font-size:12px}.project-view-grid figcaption span,.project-amenity-grid figcaption span,.project-tower-grid figcaption span{display:block;color:#647783;font-size:11px;line-height:1.55;margin-top:3px}.project-tower-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.project-tower-grid img{width:100%;height:210px;object-fit:cover;display:block}.project-detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;padding-top:15px;border-top:1px solid #e4eaee}.project-detail-columns h4{margin:0 0 7px;color:#214d6b;font-size:13px}.project-detail-columns ul{margin:0;padding-left:18px;color:#5a6d78;font-size:12px;line-height:1.8}.project-unit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.project-unit-grid article{border:1px solid #e1e8ed;border-radius:10px;overflow:hidden;background:#fff}.project-unit-grid img{width:100%;height:130px;object-fit:cover;display:block}.project-unit-grid article div{padding:11px}.project-unit-grid article b{color:#173c51;font-size:13px}.project-unit-grid article p{font-size:11px;color:#647783;line-height:1.6;margin-top:4px}
 @media(max-width:850px){.project-overview-grid,.project-location-grid{grid-template-columns:1fr}.project-view-grid,.project-amenity-grid{grid-template-columns:repeat(2,1fr)}.project-unit-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.project-section-card{padding:14px}.project-section-heading{display:block}.project-pill{display:inline-block;margin-top:8px}.project-distance-list{grid-template-columns:1fr 1fr}.project-view-grid,.project-amenity-grid{grid-template-columns:1fr 1fr}.project-view-grid img,.project-amenity-grid img{height:120px}.project-unit-grid{grid-template-columns:1fr 1fr}.project-tower-grid img{height:140px}.project-detail-columns{grid-template-columns:1fr}}
+
+/* RESPONSIVE V2 — desktop, tablet and mobile */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+img,video,iframe{max-width:100%}
+button,input,select,textarea{max-width:100%}
+.main,.page,.card,.stat{min-width:0}
+@media(max-width:1180px){
+  .side{width:210px;padding:22px 13px}
+  .main{margin-left:210px;width:calc(100% - 210px);padding:24px 22px 55px}
+  .stats{gap:10px}
+  .card,.stat{padding:15px}
+  .call-layout{grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr)}
+  .call-stage-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .side{width:184px;padding:18px 10px}
+  .brand h1{font-size:21px}
+  .brand{padding-left:5px;padding-right:5px}
+  .nav button{padding:10px 8px;font-size:13px}
+  .nav button b{width:22px}
+  .main{margin-left:184px;width:calc(100% - 184px);padding:20px 16px 48px}
+  .cols{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats .stat:last-child{display:block}
+  .project-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-overview-grid,.project-location-grid{grid-template-columns:1fr}
+  .project-view-grid,.project-amenity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .call-layout{grid-template-columns:1fr}
+  .call-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .call-side .tip{grid-column:span 2}
+}
+@media(max-width:700px){
+  body{font-size:14px;padding-bottom:78px}
+  .shell{display:block;min-height:100vh}
+  .side{
+    position:fixed;inset:auto 0 0;width:100%;height:70px;z-index:1000;
+    padding:6px 7px calc(6px + env(safe-area-inset-bottom));
+    display:block;border-top:1px solid rgba(255,255,255,.15);
+    box-shadow:0 -5px 22px rgba(16,42,67,.18)
+  }
+  .brand,.note{display:none}
+  .nav{
+    display:flex;gap:4px;margin:0;height:100%;align-items:stretch;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{
+    flex:0 0 72px;min-width:72px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;padding:5px 3px;
+    border-radius:9px;text-align:center;font-size:10px;line-height:1.15
+  }
+  .nav button b{width:auto;font-size:19px;line-height:1.1}
+  .nav button span{display:block;font-size:9px;white-space:nowrap}
+  .main{margin:0;width:100%;max-width:none;padding:15px 12px 28px}
+  .top{gap:8px;margin-bottom:15px;align-items:flex-start}
+  .top h2{font-size:21px;line-height:1.25}
+  .eyebrow{font-size:9px;letter-spacing:1.3px}
+  .status{font-size:10px;padding:5px 8px;white-space:nowrap}
+  .hero{padding:18px;gap:8px;border-radius:12px}
+  .hero h3{font-size:21px}
+  .hero p{font-size:13px;margin-bottom:0}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat strong{font-size:20px}
+  .card,.stat{padding:13px;border-radius:10px}
+  .grid,.two,.cols{grid-template-columns:minmax(0,1fr)}
+  .field{min-width:0}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .tabs button{flex:0 0 auto;white-space:nowrap}
+  .actions .btn{flex:1 1 auto}
+  .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:780px}
+  .inventory-toolbar,.inventory-pagination{gap:9px}
+  .inventory-result{gap:6px}
+  .inventory-page-nav{width:100%}
+  .inventory-page-size{width:100%}
+  .inventory-sort-field{width:100%}
+  .inventory-sort-field select{width:100%}
+  .project-hero{min-height:245px}
+  .project-hero .copy{padding:18px}
+  .project-hero h3{font-size:22px}
+  .project-facts,.project-types{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-gallery img{height:120px}
+  .project-section-card{padding:13px}
+  .project-section-heading{display:block}
+  .project-pill{display:inline-block;margin-top:7px}
+  .project-view-grid,.project-amenity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-view-grid img,.project-amenity-grid img{height:112px}
+  .project-tower-grid,.project-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-tower-grid img{height:130px}
+  .project-detail-columns{grid-template-columns:1fr}
+  .call-intro{display:block;padding:16px}
+  .call-intro h3{font-size:20px}
+  .call-progress{width:100%;margin-top:13px}
+  .call-stage-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .call-stage-nav button{padding:9px 7px;gap:6px}
+  .call-stage-nav button span{font-size:10px}
+  .call-main-card{padding:13px}
+  .call-card-top h3{font-size:18px}
+  .call-script{padding:12px;font-size:13px}
+  .call-choices,.call-deep-grid,.call-deep-branches{grid-template-columns:1fr}
+  .call-side{grid-template-columns:1fr}
+  .call-side .tip{grid-column:auto}
+  .call-next-actions{flex-direction:column}
+  .call-next-actions button{width:100%}
+  .call-route{justify-content:flex-start}
+  .call-route b{width:100%}
+  .toast{left:12px;right:12px;bottom:84px;text-align:center}
+}
+@media(max-width:390px){
+  .main{padding-left:9px;padding-right:9px}
+  .nav button{flex-basis:66px;min-width:66px}
+  .top h2{font-size:19px}
+  .hero{padding:15px}
+  .stats{gap:6px}
+  .project-facts .stat{padding:10px}
+  .project-facts strong{font-size:17px}
+  .inventory-page-nav .btn{padding:8px 7px;font-size:12px}
+}
+@media(min-width:701px) and (max-width:900px){
+  .main{padding-left:18px;padding-right:18px}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style></head><body><div class="shell"><aside class="side"><div class="brand"><small>PERSONAL SALES DESK</small><h1>PRIMA BAY</h1><p>HALONG MARINA · HẠ LONG</p></div><nav class="nav">
 <button class="active" data-page="home"><b>⌂</b><span>Tổng quan</span></button><button data-page="project"><b>⌖</b><span>Thông tin dự án</span></button><button data-page="call"><b>◉</b><span>Kịch bản gọi</span></button><button data-page="objections"><b>✳</b><span>Xử lý từ chối</span></button><button data-page="follow"><b>↗</b><span>Chăm sóc khách</span></button><button data-page="inventory"><b>▦</b><span>Bảng hàng</span></button><button data-page="finance"><b>₫</b><span>Tính tài chính</span></button><button data-page="practice"><b>◎</b><span>Luyện tập</span></button></nav><div class="note">Công cụ cá nhân hỗ trợ tư vấn. Luôn xác minh bảng hàng, giá bán, pháp lý và chính sách bằng tài liệu chính thức còn hiệu lực.</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">PERSONAL BRAND · REAL ESTATE</div><h2 id="pageTitle">Tổng quan</h2></div><div class="status">● Sales workspace</div></header>
