@@ -130,7 +130,7 @@
       <figure><img loading="lazy" src="https://viethoangub9889-ux.github.io/primabay-halong/img/pb-noikhu-atrium_garden.webp" alt="Atrium Garden"><figcaption><b>Atrium Garden</b><span>Vườn cảnh quan và không gian thư giãn.</span></figcaption></figure>
       <figure><img loading="lazy" src="https://viethoangub9889-ux.github.io/primabay-halong/img/pb-noikhu-be_boi.webp" alt="Bể bơi nội khu"><figcaption><b>Bể bơi</b><span>Không gian mặt nước và thư giãn.</span></figcaption></figure>
       <figure><img loading="lazy" src="https://viethoangub9889-ux.github.io/primabay-halong/img/pb-img-10_pb_view_be_boi_2_toa.webp" alt="Cảnh quan mặt nước"><figcaption><b>Khu mặt nước</b><span>Không gian cảnh quan giữa các khối tháp.</span></figcaption></figure>
-      <figure><img loading="lazy" src="https://viethoangub9889-ux.github.io/primabay-halong/img/video/halo-bay-show.jpg" alt="Hồ nhạc nước Halo Bay Show"><figcaption><b>Halo Bay Show</b><span>Điểm nhấn cảnh quan lân cận dự án.</span></figcaption></figure>
+      <figure><img loading="lazy" src="https://halongmarina.com.vn/media/5tzfverk/bon05955-copy-1.jpg" alt="Hồ nhạc nước Halo Bay Show"><figcaption><b>Halo Bay Show</b><span>Điểm nhấn cảnh quan lân cận dự án.</span></figcaption></figure>
     </div>
     <div class="project-detail-columns">
       <div><h4>Nhóm thư giãn & cảnh quan</h4><ul><li>Atrium Garden, vườn dạo bộ và vườn thiền.</li><li>Bể bơi, Jacuzzi và sân chơi nước.</li><li>BBQ ngoài trời, chòi vọng cảnh và không gian ngắm cảnh.</li></ul></div>
@@ -237,11 +237,14 @@
 <section class="page" id="finance">
   <div class="card">
     <div class="project-section-heading"><div><span class="project-kicker">PRIMA BAY · CÔNG CỤ TÀI CHÍNH</span><h3>Tính chiết khấu & số tiền khách cần chuẩn bị</h3></div><span class="project-pill">Theo CSBH 17/08/2026</span></div>
-    <p class="muted">Nhập số liệu theo bảng giá của đúng mã căn. Công cụ tách riêng giá chưa VAT, VAT và KPBT để không áp chiết khấu nhầm lên VAT/KPBT.</p>
+    <p class="muted">Bạn có thể tự nhập giá hoặc chọn căn trực tiếp từ bảng hàng. Khi chọn căn, hệ thống tự điền giá bán gồm VAT đang có trong dữ liệu. Giá chưa VAT và KPBT cần nhập theo bảng giá/phụ lục chính thức vì dữ liệu quỹ hiện tại không có hai trường này.</p>
     <div class="two">
-      <div class="field"><label>Giá trị căn hộ chưa VAT (tỷ đồng)</label><input id="pbBasePrice" type="number" min="0" step="0.001" value="3.5"></div>
-      <div class="field"><label>Tiền VAT (tỷ đồng)</label><input id="pbVat" type="number" min="0" step="0.001" value="0"></div>
-      <div class="field"><label>Kinh phí bảo trì – KPBT (tỷ đồng)</label><input id="pbMaintenance" type="number" min="0" step="0.001" value="0"></div>
+      <div class="field"><label>Nguồn bảng hàng</label><select id="pbInventorySource"><option value="shared">Quỹ chung</option><option value="private">Quỹ riêng</option></select></div>
+      <div class="field"><label>Loại căn</label><select id="pbUnitType"><option value="">Tất cả loại căn</option><option>Studio</option><option>Studio+</option><option>2PN</option><option>3PN</option></select></div>
+      <div class="field"><label>Chọn mã căn</label><select id="pbUnitSelect"><option value="">Chọn loại căn trước</option></select></div>
+      <div class="field"><label>Giá căn hộ gồm VAT (tỷ đồng)</label><input id="pbGrossApartment" type="number" min="0" step="0.001" placeholder="Tự điền từ bảng hàng hoặc nhập tay"></div>
+      <div class="field"><label>Giá trị căn hộ chưa VAT (tỷ đồng)</label><input id="pbBasePrice" type="number" min="0" step="0.001" placeholder="Nhập theo bảng giá chính thức"></div>
+      <div class="field"><label>KPBT (tỷ đồng)</label><input id="pbMaintenance" type="number" min="0" step="0.001" value="0"></div>
       <div class="field"><label>Chương trình áp dụng</label><select id="pbScheme">
         <option value="95">Thanh toán sớm 95% · CK 16%</option>
         <option value="50">Thanh toán sớm 50% · CK 12%</option>
@@ -375,13 +378,14 @@ document.querySelectorAll("[data-follow]").forEach(b=>b.onclick=()=>{document.qu
 function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));pageTitle.textContent=document.querySelector('[data-page="'+id+'"] span').textContent;window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
 function copy(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{toast.style.display="block";setTimeout(()=>toast.style.display="none",1500)}).catch(()=>alert("Hãy chọn và sao chép nội dung."))}
 function calculatePrimaPolicy(){
- const base=Math.max(0,Number(document.getElementById("pbBasePrice").value)||0),vat=Math.max(0,Number(document.getElementById("pbVat").value)||0),kpbt=Math.max(0,Number(document.getElementById("pbMaintenance").value)||0),scheme=document.getElementById("pbScheme").value;
- const apartment=base+vat,total=apartment+kpbt;
+ const base=Math.max(0,Number(document.getElementById("pbBasePrice").value)||0),apartment=Math.max(0,Number(document.getElementById("pbGrossApartment").value)||0),kpbt=Math.max(0,Number(document.getElementById("pbMaintenance").value)||0),scheme=document.getElementById("pbScheme").value;
+ const total=apartment+kpbt;
  const config={"95":{rate:16,title:"Thanh toán sớm 95%"},"50":{rate:12,title:"Thanh toán sớm 50%"},"30":{rate:8,title:"Thanh toán sớm 30%"},"equity":{rate:5,title:"Vốn tự có theo tiến độ"},"htls":{rate:0,title:"Vay ngân hàng – HTLS"}};
  const c=config[scheme],discount=base*c.rate/100,net=total-discount,fmt=x=>Number(x).toLocaleString("vi-VN",{maximumFractionDigits:3})+" tỷ";
  document.getElementById("pbGrossTotal").textContent=fmt(total);
+ document.getElementById("pbGrossTotal").title="Giá căn hộ gồm VAT + KPBT. Giá chưa VAT được nhập riêng để làm cơ sở chiết khấu.";
  document.getElementById("pbDiscount").textContent=fmt(discount);
- document.getElementById("pbDiscountRate").textContent=c.rate?c.rate+"% × giá căn hộ chưa VAT, chưa KPBT":"Không có chiết khấu tiền mặt được nêu riêng";
+ document.getElementById("pbDiscountRate").textContent=c.rate?(base>0?c.rate+"% × giá căn hộ chưa VAT, chưa KPBT":"Nhập giá chưa VAT để tính chính xác"):"Không có chiết khấu tiền mặt được nêu riêng";
  document.getElementById("pbNetTotal").textContent=fmt(net);
  document.getElementById("pbSchemeTitle").textContent=c.title;
  let detail="",warning="";
@@ -413,14 +417,31 @@ function calculateEarlyPayment(){
  out.textContent="Ưu đãi ước tính: "+(benefit/1e6).toLocaleString("vi-VN",{maximumFractionDigits:2})+" triệu đồng ("+(benefit).toLocaleString("vi-VN",{maximumFractionDigits:0})+" đ)";
 }
 function calculatePrimaLoan(){
- const base=Math.max(0,Number(document.getElementById("pbBasePrice").value)||0),vat=Math.max(0,Number(document.getElementById("pbVat").value)||0),kpbt=Math.max(0,Number(document.getElementById("pbMaintenance").value)||0),apartment=base+vat;
+ const base=Math.max(0,Number(document.getElementById("pbBasePrice").value)||0),apartment=Math.max(0,Number(document.getElementById("pbGrossApartment").value)||0),kpbt=Math.max(0,Number(document.getElementById("pbMaintenance").value)||0);
  const rate=Math.min(70,Math.max(0,Number(document.getElementById("pbLoanRate").value)||0)),loan=apartment*rate/100,own=apartment-loan+kpbt,years=Math.min(20,Math.max(5,Number(document.getElementById("pbLoanYears").value)||20)),annual=Math.max(0,Number(document.getElementById("pbAfterRate").value)||0)/100,monthlyRate=annual/12,n=years*12,amount=loan*1e9,payment=monthlyRate===0?amount/n:amount*monthlyRate/(1-Math.pow(1+monthlyRate,-n)),fmt=x=>Number(x).toLocaleString("vi-VN",{maximumFractionDigits:3})+" tỷ";
  document.getElementById("pbLoanAmount").textContent=fmt(loan);
  document.getElementById("pbOwnAmount").textContent=fmt(own);
  document.getElementById("pbLoanMonthly").textContent=(payment/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" triệu";
 }
-["pbBasePrice","pbVat","pbMaintenance","pbScheme","pbLoanRate","pbAfterRate","pbLoanYears"].forEach(id=>document.getElementById(id).addEventListener("input",calculatePrimaPolicy));
+["pbBasePrice","pbGrossApartment","pbMaintenance","pbScheme","pbLoanRate","pbAfterRate","pbLoanYears"].forEach(id=>document.getElementById(id).addEventListener("input",calculatePrimaPolicy));
 ["pbEarlyAmount","pbEarlyDays"].forEach(id=>document.getElementById(id).addEventListener("input",calculateEarlyPayment));
+function refreshFinanceUnits(){
+ const source=document.getElementById("pbInventorySource").value,type=document.getElementById("pbUnitType").value;
+ const data=source==="shared"?sharedInventory:privateInventory,select=document.getElementById("pbUnitSelect");
+ const rows=data.filter(x=>(!type||x.loai_can===type)&&Number(x.gia_vat)>0).slice().sort((a,b)=>String(a.ma_can).localeCompare(String(b.ma_can),"vi"));
+ select.innerHTML='<option value="">Chọn mã căn</option>'+rows.map(x=>'<option value="'+esc(x.ma_can)+'">'+esc(x.ma_can)+' · '+esc(x.loai_can)+' · '+fmtArea(x.dt_thong)+' · '+(Number(x.gia_vat)/1e9).toFixed(3)+' tỷ</option>').join("");
+}
+function selectFinanceUnit(){
+ const source=document.getElementById("pbInventorySource").value,data=source==="shared"?sharedInventory:privateInventory,code=document.getElementById("pbUnitSelect").value,unit=data.find(x=>x.ma_can===code);
+ if(!unit)return;
+ document.getElementById("pbGrossApartment").value=(Number(unit.gia_vat)/1e9).toFixed(3);
+ document.getElementById("pbBasePrice").value="";
+ document.getElementById("pbSchemeDetail").textContent="Đã chọn "+unit.ma_can+" ("+unit.loai_can+", "+fmtArea(unit.dt_thong)+"). Giá gồm VAT đã được điền từ bảng hàng. Hãy nhập giá chưa VAT và KPBT theo bảng giá/phụ lục của căn này để tính chiết khấu chính xác.";
+ calculatePrimaPolicy();
+}
+document.getElementById("pbInventorySource").addEventListener("change",refreshFinanceUnits);
+document.getElementById("pbUnitType").addEventListener("change",refreshFinanceUnits);
+document.getElementById("pbUnitSelect").addEventListener("change",selectFinanceUnit);
 calculatePrimaPolicy();calculateEarlyPayment();
 
 function grade(){let t=practiceAnswer.value.trim(),checks=[["Có nội dung mở đầu đủ rõ",t.length>35],["Có giới thiệu tên",/Trung/i.test(t)],["Nêu dự án hoặc khu vực",/Prima Bay|Halong Marina|Hạ Long/i.test(t)],["Có xin phép khách",/xin phép|tiện nghe|30 giây/i.test(t)],["Câu trả lời tương đối gọn",t.length>0&&t.length<220]],score=checks.filter(x=>x[1]).length;practiceResult.innerHTML="<h3>Điểm tham khảo: "+score+"/5</h3><ul>"+checks.map(x=>"<li>"+(x[1]?"✓ ":"• ")+x[0]+"</li>").join("")+"</ul><div class='tip'>Gợi ý: “Em chào anh ạ, em là Trung. Em xin phép trao đổi khoảng 30 giây về dự án căn hộ Prima Bay tại Halong Marina, không biết hiện tại anh có tiện nghe máy không ạ?”</div>"}
