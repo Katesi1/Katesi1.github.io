@@ -451,11 +451,11 @@ let sharedInventory=[],privateInventory=JSON.parse(localStorage.getItem("pbPriva
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmtVnd(v){return Number(v||0).toLocaleString("vi-VN")+" đ"}
 function fmtArea(v){return Number(v||0).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2})+" m²"}
-async function loadSharedInventory(){try{const bytes=Uint8Array.from(atob(PB_SHARED_GZIP),c=>c.charCodeAt(0));if(!("DecompressionStream" in window))throw new Error("Trình duyệt không hỗ trợ giải nén dữ liệu.");const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));sharedInventory=JSON.parse(await new Response(stream).text()).map(a=>({ma_can:a[0],toa:a[1],tang:a[2],loai_can:a[3],dt_thong:a[4],dt_tim:a[5],gia_vat:a[6]}));renderInventory()}catch(e){inventoryRows.innerHTML='<tr><td colspan="7">Không thể nạp dữ liệu: '+esc(e.message)+'</td></tr>'}}
+async function loadSharedInventory(){try{const bytes=Uint8Array.from(atob(PB_SHARED_GZIP),c=>c.charCodeAt(0));if(!("DecompressionStream" in window))throw new Error("Trình duyệt không hỗ trợ giải nén dữ liệu.");const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));sharedInventory=JSON.parse(await new Response(stream).text()).map(a=>({ma_can:a[0],toa:a[1],tang:a[2],loai_can:a[3],dt_thong:a[4],dt_tim:a[5],gia_vat:a[6]}));renderInventory();refreshFinanceUnits()}catch(e){inventoryRows.innerHTML='<tr><td colspan="7">Không thể nạp dữ liệu: '+esc(e.message)+'</td></tr>'}}
 function activeInventory(){return inventorySource==="shared"?sharedInventory:privateInventory}
 let inventoryPage=1;
 const inventoryTypes=["Studio","Studio+","2PN","3PN"];
-function setInventorySource(source){inventorySource=source;inventoryPage=1;sharedTab.classList.toggle("light",source!=="shared");privateTab.classList.toggle("light",source!=="private");privateUploadBox.style.display=source==="private"?"block":"none";renderInventory()}
+function setInventorySource(source){inventorySource=source;inventoryPage=1;sharedTab.classList.toggle("light",source!=="shared");privateTab.classList.toggle("light",source!=="private");privateUploadBox.style.display=source==="private"?"block":"none";renderInventory();if(typeof refreshFinanceUnits==="function")refreshFinanceUnits()}
 function resetInventoryFilters(){["searchInventory","typeFilter","towerFilter","floorMin","floorMax","areaMin","areaMax","priceMin","priceMax"].forEach(id=>document.getElementById(id).value="");inventoryPage=1;renderInventory()}
 function changeInventoryPage(delta){inventoryPage=Math.max(1,inventoryPage+delta);renderInventory()}
 function inventoryStatsHtml(data){
