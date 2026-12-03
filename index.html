@@ -44,6 +44,33 @@
     <div class="stat"><small>Hệ tiện ích</small><strong>80+</strong><span class="project-small">Tiện ích theo giới thiệu dự án</span></div>
   </div>
 
+  <div class="card project-section-card" id="project-policy">
+    <div class="project-section-heading"><div><span class="project-kicker">CHÍNH SÁCH BÁN HÀNG · 17/08/2026</span><h3>Ưu đãi & phương án thanh toán Prima Bay</h3></div><span class="project-pill">Theo văn bản CSBH</span></div>
+    <div class="project-types">
+      <div class="stat"><small>Thanh toán sớm 95%</small><strong>16%</strong><span class="project-small">Chiết khấu trên giá căn hộ chưa VAT, chưa KPBT</span></div>
+      <div class="stat"><small>Thanh toán sớm 50%</small><strong>12%</strong><span class="project-small">Chiết khấu trên giá căn hộ chưa VAT, chưa KPBT</span></div>
+      <div class="stat"><small>Thanh toán sớm 30%</small><strong>8%</strong><span class="project-small">Chiết khấu trên giá căn hộ chưa VAT, chưa KPBT</span></div>
+      <div class="stat"><small>Vốn tự có theo tiến độ</small><strong>5%</strong><span class="project-small">Chiết khấu trên giá căn hộ chưa VAT, chưa KPBT</span></div>
+    </div>
+    <div class="project-detail-columns">
+      <div><h4>Hỗ trợ lãi suất (HTLS)</h4><ul>
+        <li>Lãi suất hỗ trợ 0%/tháng trong 30 tháng kể từ lần giải ngân đầu tiên.</li>
+        <li>Tỷ lệ vay tối đa theo chính sách: 70% giá trị căn hộ gồm VAT, không gồm KPBT.</li>
+        <li>Mức giá trị được hỗ trợ lãi suất tối đa 65% giá trị căn hộ gồm VAT, không gồm KPBT.</li>
+        <li>Thời hạn vay tối thiểu 5 năm, tối đa 20 năm; ân hạn nợ gốc trong thời gian HTLS.</li>
+        <li>Hỗ trợ 100% phí trả nợ trước hạn trong thời gian HTLS.</li>
+      </ul></div>
+      <div><h4>Ưu đãi & điều kiện cần nhớ</h4><ul>
+        <li>Ưu đãi 95%, 50%, 30% không cộng dồn với nhau và không cộng dồn với ưu đãi vốn tự có theo tiến độ/HTLS theo các điều khoản loại trừ.</li>
+        <li>Vốn tự có theo tiến độ: chiết khấu 5%; có thể được hưởng mức 10%/năm cho khoản thanh toán sớm từng đợt nếu đáp ứng điều kiện đóng sớm ít nhất 7 ngày.</li>
+        <li>Miễn phí quản lý vận hành 2 năm kể từ thời điểm bắt đầu tính phí.</li>
+        <li>Chính sách có hiệu lực từ ngày 17/08/2026 và có thể được thay thế/bổ sung.</li>
+      </ul></div>
+    </div>
+    <div class="tip" style="margin-top:14px">Cơ sở tính chiết khấu là giá trị căn hộ chưa VAT, chưa kinh phí bảo trì (KPBT). Khi tính tiền thực tế cần nhập riêng giá chưa VAT, VAT và KPBT theo bảng giá/phụ lục của đúng căn. Không tự suy ngược VAT hoặc KPBT từ giá tổng.</div>
+    <div class="actions"><button class="btn gold" onclick="go('finance')">Mở công cụ tính chiết khấu & dòng tiền</button></div>
+  </div>
+
   <div class="card project-section-card">
     <div class="project-section-heading"><div><span class="project-kicker">01 · TỔNG QUAN</span><h3>Prima Bay là dự án như thế nào?</h3></div><span class="project-pill">Halong Marina · Bãi Cháy</span></div>
     <div class="project-overview-grid">
@@ -207,7 +234,73 @@
 </div>
 <p class="muted" style="font-size:12px;margin-top:10px">Lưu ý: Bảng hàng phản ánh file bạn cung cấp, không tự cập nhật tình trạng giữ chỗ/đã bán. Cần xác nhận lại tình trạng căn trước khi tư vấn khách. Studio+ hiện chưa có dữ liệu trong file quỹ chung đã nhận.</p>
 </div></section>
-<section class="page" id="finance"><div class="card"><h3>Ước tính khoản vay</h3><p class="muted">Công cụ tham khảo, tính trả góp theo dư nợ giảm dần không được mô phỏng; kết quả dưới đây là khoản trả đều hàng tháng theo lãi suất giả định.</p><div class="two"><div class="field"><label>Giá trị căn (tỷ đồng)</label><input id="price" type="number" value="4" min="0" step=".1"></div><div class="field"><label>Vốn tự có (%)</label><input id="equity" type="number" value="30" min="0" max="100"></div><div class="field"><label>Tỷ lệ vay (%)</label><input id="loan" type="number" value="70" min="0" max="100"></div><div class="field"><label>Lãi suất năm (%)</label><input id="rate" type="number" value="9" min="0" step=".1"></div><div class="field"><label>Thời hạn vay (năm)</label><input id="years" type="number" value="20" min="1"></div></div><button class="btn" onclick="calculate()">Tính thử</button><div class="two" style="margin-top:15px"><div class="stat"><small>Vốn tự có</small><div class="result" id="equityResult">—</div></div><div class="stat"><small>Số tiền vay</small><div class="result" id="loanResult">—</div></div></div><div class="card" style="margin-top:12px"><small>Khoản trả đều ước tính/tháng</small><div class="result" id="monthlyResult">—</div></div></div></section>
+<section class="page" id="finance">
+  <div class="card">
+    <div class="project-section-heading"><div><span class="project-kicker">PRIMA BAY · CÔNG CỤ TÀI CHÍNH</span><h3>Tính chiết khấu & số tiền khách cần chuẩn bị</h3></div><span class="project-pill">Theo CSBH 17/08/2026</span></div>
+    <p class="muted">Nhập số liệu theo bảng giá của đúng mã căn. Công cụ tách riêng giá chưa VAT, VAT và KPBT để không áp chiết khấu nhầm lên VAT/KPBT.</p>
+    <div class="two">
+      <div class="field"><label>Giá trị căn hộ chưa VAT (tỷ đồng)</label><input id="pbBasePrice" type="number" min="0" step="0.001" value="3.5"></div>
+      <div class="field"><label>Tiền VAT (tỷ đồng)</label><input id="pbVat" type="number" min="0" step="0.001" value="0"></div>
+      <div class="field"><label>Kinh phí bảo trì – KPBT (tỷ đồng)</label><input id="pbMaintenance" type="number" min="0" step="0.001" value="0"></div>
+      <div class="field"><label>Chương trình áp dụng</label><select id="pbScheme">
+        <option value="95">Thanh toán sớm 95% · CK 16%</option>
+        <option value="50">Thanh toán sớm 50% · CK 12%</option>
+        <option value="30">Thanh toán sớm 30% · CK 8%</option>
+        <option value="equity">Vốn tự có theo tiến độ · CK 5%</option>
+        <option value="htls">Vay ngân hàng – HTLS 0% trong 30 tháng</option>
+      </select></div>
+    </div>
+    <button class="btn gold" type="button" onclick="calculatePrimaPolicy()">Tính phương án</button>
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><small>Tổng giá trị trước chiết khấu</small><strong id="pbGrossTotal">—</strong><span class="project-small">Giá căn + VAT + KPBT</span></div>
+      <div class="stat"><small>Mức chiết khấu</small><strong id="pbDiscount">—</strong><span class="project-small" id="pbDiscountRate">—</span></div>
+      <div class="stat"><small>Tổng tiền sau chiết khấu</small><strong id="pbNetTotal">—</strong><span class="project-small">Ước tính theo dữ liệu nhập</span></div>
+    </div>
+    <div class="card" style="margin-top:12px;background:#f7fafb">
+      <h3 id="pbSchemeTitle">Phương án thanh toán sớm 95%</h3>
+      <div id="pbSchemeDetail" class="script" style="font-size:13px">Nhập dữ liệu và chọn chương trình để xem chi tiết.</div>
+      <div id="pbSchemeWarning" class="tip" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Ước tính ưu đãi thanh toán sớm từng đợt – vốn tự có</h3>
+    <p class="muted">Theo chính sách, khoản thanh toán phải sớm ít nhất 07 ngày so với hạn thanh toán; mức ưu đãi 10%/năm tính trên số tiền thanh toán sớm, không gồm VAT và KPBT. Khoản ưu đãi được khấu trừ vào các lần thanh toán tiếp theo sau khi hoàn tất thủ tục.</p>
+    <div class="two">
+      <div class="field"><label>Số tiền thanh toán sớm chưa VAT/KPBT (tỷ)</label><input id="pbEarlyAmount" type="number" min="0" step="0.001" value="0.35"></div>
+      <div class="field"><label>Số ngày thanh toán sớm</label><input id="pbEarlyDays" type="number" min="7" step="1" value="30"></div>
+    </div>
+    <button class="btn" type="button" onclick="calculateEarlyPayment()">Tính ưu đãi 10%/năm</button>
+    <div class="result" id="pbEarlyResult" style="margin-top:12px">—</div>
+    <p class="project-small">Công thức tham khảo: Số tiền thanh toán sớm × 10% × số ngày sớm / 365. Kết quả chính thức phụ thuộc xác nhận của Chủ đầu tư.</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Ước tính khoản vay ngân hàng theo HTLS</h3>
+    <p class="muted">Chính sách nêu mức vay tối đa 70% và mức được hỗ trợ lãi suất tối đa 65% giá trị căn hộ gồm VAT, không gồm KPBT. Ngân hàng thẩm định và quyết định khoản vay thực tế.</p>
+    <div class="two">
+      <div class="field"><label>Tỷ lệ vay dự kiến (%)</label><input id="pbLoanRate" type="number" min="0" max="70" value="65"></div>
+      <div class="field"><label>Lãi suất sau thời gian HTLS (%/năm)</label><input id="pbAfterRate" type="number" min="0" step="0.1" value="9"></div>
+      <div class="field"><label>Thời hạn vay (năm)</label><input id="pbLoanYears" type="number" min="5" max="20" value="20"></div>
+    </div>
+    <button class="btn" type="button" onclick="calculatePrimaLoan()">Tính khoản vay tham khảo</button>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><small>Khoản vay dự kiến</small><strong id="pbLoanAmount">—</strong></div>
+      <div class="stat"><small>Vốn tự có + KPBT</small><strong id="pbOwnAmount">—</strong></div>
+      <div class="stat"><small>Trả đều/tháng sau HTLS*</small><strong id="pbLoanMonthly">—</strong></div>
+    </div>
+    <p class="project-small">*Khoản trả đều chỉ là mô phỏng theo dư nợ ban đầu và lãi suất giả định sau HTLS, không phải lịch trả nợ của ngân hàng. Trong thời gian HTLS, chính sách quy định 0%/tháng trong 30 tháng kể từ lần giải ngân đầu tiên và ân hạn nợ gốc. Thời gian vay, lãi suất sau hỗ trợ và lịch trả nợ cần xác nhận với ngân hàng.</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Bảng tóm tắt tiến độ theo chính sách</h3>
+    <div class="tablewrap"><table><thead><tr><th>Phương án</th><th>Chiết khấu</th><th>Dòng tiền chính theo văn bản</th><th>Lưu ý</th></tr></thead><tbody>
+      <tr><td>Thanh toán sớm 95%</td><td>16%</td><td>10% tại Đợt 1; thanh toán thêm 85% trong 20 ngày kể từ hạn Đợt 1; 5% còn lại theo thông báo bàn giao.</td><td>Không cộng dồn ưu đãi vốn tự có theo tiến độ và các ưu đãi thanh toán sớm khác.</td></tr>
+      <tr><td>Thanh toán sớm 50%</td><td>12%</td><td>10% Đợt 1; 40% Đợt 2 trong 20 ngày từ hạn Đợt 1; các đợt tiếp theo theo bảng tiến độ, gồm 10%, 10%, 25% và phần còn lại theo hồ sơ bàn giao/GCN.</td><td>Không cộng dồn với HTLS, vốn tự có theo tiến độ, 95% và 30%.</td></tr>
+      <tr><td>Thanh toán sớm 30%</td><td>8%</td><td>30% Đợt 1; các đợt tiếp theo theo bảng tiến độ từ Đợt 2 đến Đợt 12.</td><td>Không cộng dồn với HTLS, vốn tự có theo tiến độ, 95% và 50%.</td></tr>
+      <tr><td>Vốn tự có theo tiến độ</td><td>5%</td><td>Đóng theo tiến độ tiêu chuẩn tại Mục II; có thể nhận thêm ưu đãi 10%/năm với khoản đóng sớm đủ điều kiện.</td><td>Không áp dụng đồng thời với HTLS hoặc các gói thanh toán sớm 95%/50%/30%.</td></tr>
+      <tr><td>HTLS</td><td>Không nêu CK tiền mặt trong mục HTLS</td><td>10% Đợt 1; 10% Đợt 2; 10% Đợt 3; phần vay ngân hàng giải ngân theo điều kiện và tiến độ tại Mục III.</td><td>Vay tối đa 70%; hỗ trợ lãi suất tối đa 65%; 0%/tháng trong 30 tháng.</td></tr>
+    </tbody></table></div>
+    <div class="tip" style="margin-top:12px">Các mốc phần trăm và lịch thanh toán ở trên được tóm tắt từ văn bản 8 trang. Với phương án 50% và 30%, một số khoản tại giai đoạn bàn giao/GCN được thể hiện riêng theo cơ sở có VAT/chưa VAT trong bảng gốc; hãy đối chiếu phụ lục thanh toán của căn cụ thể trước khi thu tiền hoặc cam kết với khách.</div>
+  </div>
+</section>
 <section class="page" id="practice"><div class="card"><h3>Luyện mở đầu cuộc gọi</h3><p>Viết lời mở đầu của bạn, sau đó tự đối chiếu các tiêu chí cơ bản.</p><div class="field"><label>Lời mở đầu</label><textarea id="practiceAnswer" rows="5" placeholder="Em chào anh/chị, em là..."></textarea></div><button class="btn" onclick="grade()">Chấm theo checklist</button><div id="practiceResult" style="margin-top:15px"></div></div></section>
 <footer class="muted" style="padding:25px 2px">Prima Bay Telesale Desk · Đào Quang Trung · 0976 982 240 · Thông tin dự án và chính sách cần được xác minh trước khi tư vấn.</footer></main></div><div class="toast" id="toast">Đã sao chép</div>
 <script>
@@ -281,7 +374,55 @@ const follows={day1:{title:"Tin nhắn sau cuộc gọi",text:"Em chào anh/ch�
 document.querySelectorAll("[data-follow]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-follow]").forEach(x=>x.classList.remove("active"));b.classList.add("active");followTitle.textContent=follows[b.dataset.follow].title;followText.textContent=follows[b.dataset.follow].text});followTitle.textContent=follows.day1.title;followText.textContent=follows.day1.text;
 function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));pageTitle.textContent=document.querySelector('[data-page="'+id+'"] span').textContent;window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
 function copy(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{toast.style.display="block";setTimeout(()=>toast.style.display="none",1500)}).catch(()=>alert("Hãy chọn và sao chép nội dung."))}
-function calculate(){let p=+price.value||0,e=+equity.value||0,l=+loan.value||0,r=(+rate.value||0)/1200,n=(+years.value||1)*12,amount=p*l/100*1e9,monthly=r===0?amount/n:amount*r/(1-Math.pow(1+r,-n));equityResult.textContent=(p*e/100).toFixed(2)+" tỷ";loanResult.textContent=(p*l/100).toFixed(2)+" tỷ";monthlyResult.textContent=(monthly/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" triệu/tháng"}calculate();
+function calculatePrimaPolicy(){
+ const base=Math.max(0,Number(document.getElementById("pbBasePrice").value)||0),vat=Math.max(0,Number(document.getElementById("pbVat").value)||0),kpbt=Math.max(0,Number(document.getElementById("pbMaintenance").value)||0),scheme=document.getElementById("pbScheme").value;
+ const apartment=base+vat,total=apartment+kpbt;
+ const config={"95":{rate:16,title:"Thanh toán sớm 95%"},"50":{rate:12,title:"Thanh toán sớm 50%"},"30":{rate:8,title:"Thanh toán sớm 30%"},"equity":{rate:5,title:"Vốn tự có theo tiến độ"},"htls":{rate:0,title:"Vay ngân hàng – HTLS"}};
+ const c=config[scheme],discount=base*c.rate/100,net=total-discount,fmt=x=>Number(x).toLocaleString("vi-VN",{maximumFractionDigits:3})+" tỷ";
+ document.getElementById("pbGrossTotal").textContent=fmt(total);
+ document.getElementById("pbDiscount").textContent=fmt(discount);
+ document.getElementById("pbDiscountRate").textContent=c.rate?c.rate+"% × giá căn hộ chưa VAT, chưa KPBT":"Không có chiết khấu tiền mặt được nêu riêng";
+ document.getElementById("pbNetTotal").textContent=fmt(net);
+ document.getElementById("pbSchemeTitle").textContent=c.title;
+ let detail="",warning="";
+ if(scheme==="95"){
+  detail="• Đợt 1: 10% giá trị căn hộ gồm VAT.\n• Thanh toán thêm 85% giá trị căn hộ gồm VAT trong vòng 20 ngày kể từ ngày đến hạn Đợt 1. Tổng phần thanh toán sớm là 95% giá trị căn hộ gồm VAT, không gồm KPBT.\n• 5% giá trị căn hộ gồm VAT còn lại thanh toán theo thông báo bàn giao.\n• Chiết khấu 16% × "+fmt(base)+" = "+fmt(discount)+".\n• KPBT không nằm trong cơ sở chiết khấu.";
+  warning="Điều kiện 95% phải đáp ứng đúng thời hạn 20 ngày nêu trong chính sách. Không cộng dồn với ưu đãi vốn tự có theo tiến độ, 50% hoặc 30%.";
+ }else if(scheme==="50"){
+  detail="• Đợt 1: 10% giá trị căn hộ gồm VAT trong 07 ngày làm việc từ ngày ký TTĐC/HĐMB.\n• Đợt 2: 40% trong 20 ngày kể từ ngày đến hạn Đợt 1. Như vậy đạt 50% thanh toán sớm.\n• Các đợt sau theo lịch riêng trong văn bản: Đợt 3 10%; Đợt 4 10%; Đợt 5 25% + KPBT + VAT của 5% giá trị căn hộ; phần 5% giá trị căn hộ chưa VAT tại giai đoạn hồ sơ vay/GCN.\n• Chiết khấu 12% × "+fmt(base)+" = "+fmt(discount)+".";
+  warning="Không cộng dồn với HTLS, vốn tự có theo tiến độ, ưu đãi 95% hoặc 30%. Các khoản giai đoạn bàn giao/GCN có cơ sở tính VAT khác nhau; cần theo thông báo và phụ lục của CĐT.";
+ }else if(scheme==="30"){
+  detail="• Đợt 1: 30% giá trị căn hộ gồm VAT trong 07 ngày làm việc từ ngày ký TTĐC/HĐMB.\n• Các Đợt 2–9: mỗi đợt 5%, theo các mốc 60–90 ngày trong bảng tiến độ.\n• Đợt 10: 25% giá trị căn hộ gồm VAT + 100% KPBT + VAT của 5% giá trị căn hộ.\n• Đợt 11 và Đợt 12: mỗi đợt 5% giá trị căn hộ chưa VAT theo nội dung bảng.\n• Chiết khấu 8% × "+fmt(base)+" = "+fmt(discount)+".";
+  warning="Không cộng dồn với HTLS, vốn tự có theo tiến độ, ưu đãi 95% hoặc 50%. Do bảng tách các khoản có VAT/chưa VAT ở giai đoạn cuối, hãy đối chiếu lịch thu tiền chính thức của căn cụ thể.";
+ }else if(scheme==="equity"){
+  detail="• Chiết khấu 5% × "+fmt(base)+" = "+fmt(discount)+".\n• Thanh toán theo tiến độ tiêu chuẩn tại Mục II của chính sách: đặt cọc 100 triệu đồng (khấu trừ Đợt 1); Đợt 1 10%; Đợt 2 10%; Đợt 3 10%; các Đợt 4–11 theo tỷ lệ 5% từng đợt; Đợt 12 25% + 100% KPBT + VAT của 5% giá trị căn hộ; các khoản 5% chưa VAT tại giai đoạn hợp đồng vay/hồ sơ GCN theo bảng.\n• Có thể được hưởng ưu đãi thanh toán sớm từng đợt 10%/năm nếu thanh toán sớm ít nhất 07 ngày và đáp ứng điều kiện.";
+  warning="Không áp dụng đồng thời với HTLS hoặc các gói thanh toán sớm 95%, 50%, 30%. Ưu đãi 10%/năm được tính trên khoản thanh toán sớm không gồm VAT và KPBT, không phải giảm trực tiếp toàn bộ giá căn.";
+ }else{
+  const maxSupport=apartment*.65,maxLoan=apartment*.70,requested=apartment*Math.min(70,Math.max(0,Number(document.getElementById("pbLoanRate").value)||65))/100;
+  detail="• Giá trị căn hộ gồm VAT, không gồm KPBT: "+fmt(apartment)+".\n• Mức vay tối đa theo chính sách: "+fmt(maxLoan)+" (70%).\n• Mức dư nợ được hỗ trợ lãi suất tối đa: "+fmt(maxSupport)+" (65%).\n• 0%/tháng trong 30 tháng kể từ lần giải ngân đầu tiên; ân hạn nợ gốc trong thời gian HTLS.\n• KPBT thanh toán tại thời điểm thông báo bàn giao theo chính sách.";
+  warning="Không có mức chiết khấu tiền mặt riêng trong mục HTLS. Không áp dụng cho khách vay bù đắp. Khoản vay cuối cùng phụ thuộc thẩm định và phê duyệt của ngân hàng.";
+ }
+ document.getElementById("pbSchemeDetail").textContent=detail;
+ document.getElementById("pbSchemeWarning").textContent=warning;
+ calculatePrimaLoan();
+}
+function calculateEarlyPayment(){
+ const amount=Math.max(0,Number(document.getElementById("pbEarlyAmount").value)||0),days=Math.max(0,Number(document.getElementById("pbEarlyDays").value)||0),out=document.getElementById("pbEarlyResult");
+ if(days<7){out.textContent="Chưa đủ điều kiện: cần thanh toán sớm ít nhất 07 ngày.";return}
+ const benefit=amount*1e9*.10*days/365;
+ out.textContent="Ưu đãi ước tính: "+(benefit/1e6).toLocaleString("vi-VN",{maximumFractionDigits:2})+" triệu đồng ("+(benefit).toLocaleString("vi-VN",{maximumFractionDigits:0})+" đ)";
+}
+function calculatePrimaLoan(){
+ const base=Math.max(0,Number(document.getElementById("pbBasePrice").value)||0),vat=Math.max(0,Number(document.getElementById("pbVat").value)||0),kpbt=Math.max(0,Number(document.getElementById("pbMaintenance").value)||0),apartment=base+vat;
+ const rate=Math.min(70,Math.max(0,Number(document.getElementById("pbLoanRate").value)||0)),loan=apartment*rate/100,own=apartment-loan+kpbt,years=Math.min(20,Math.max(5,Number(document.getElementById("pbLoanYears").value)||20)),annual=Math.max(0,Number(document.getElementById("pbAfterRate").value)||0)/100,monthlyRate=annual/12,n=years*12,amount=loan*1e9,payment=monthlyRate===0?amount/n:amount*monthlyRate/(1-Math.pow(1+monthlyRate,-n)),fmt=x=>Number(x).toLocaleString("vi-VN",{maximumFractionDigits:3})+" tỷ";
+ document.getElementById("pbLoanAmount").textContent=fmt(loan);
+ document.getElementById("pbOwnAmount").textContent=fmt(own);
+ document.getElementById("pbLoanMonthly").textContent=(payment/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})+" triệu";
+}
+["pbBasePrice","pbVat","pbMaintenance","pbScheme","pbLoanRate","pbAfterRate","pbLoanYears"].forEach(id=>document.getElementById(id).addEventListener("input",calculatePrimaPolicy));
+["pbEarlyAmount","pbEarlyDays"].forEach(id=>document.getElementById(id).addEventListener("input",calculateEarlyPayment));
+calculatePrimaPolicy();calculateEarlyPayment();
+
 function grade(){let t=practiceAnswer.value.trim(),checks=[["Có nội dung mở đầu đủ rõ",t.length>35],["Có giới thiệu tên",/Trung/i.test(t)],["Nêu dự án hoặc khu vực",/Prima Bay|Halong Marina|Hạ Long/i.test(t)],["Có xin phép khách",/xin phép|tiện nghe|30 giây/i.test(t)],["Câu trả lời tương đối gọn",t.length>0&&t.length<220]],score=checks.filter(x=>x[1]).length;practiceResult.innerHTML="<h3>Điểm tham khảo: "+score+"/5</h3><ul>"+checks.map(x=>"<li>"+(x[1]?"✓ ":"• ")+x[0]+"</li>").join("")+"</ul><div class='tip'>Gợi ý: “Em chào anh ạ, em là Trung. Em xin phép trao đổi khoảng 30 giây về dự án căn hộ Prima Bay tại Halong Marina, không biết hiện tại anh có tiện nghe máy không ạ?”</div>"}
 
 const PB_SHARED_GZIP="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";
